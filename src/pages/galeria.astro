@@ -1,0 +1,12 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "collections", kicker: "01 / COLLECTIONS", title: "Colecciones visuales", text: "La galería reunirá ilustraciones, capturas y material promocional únicamente cuando su procedencia, autoría y condiciones de uso estén identificadas.", entries: [
+    { title: "Rem", text: "Colección dedicada a Rem. Las imágenes se publicarán con autor, fuente y crédito cuando corresponda." },
+    { title: "Ram", text: "Colección dedicada a Ram, con atribución y contexto de cada pieza." },
+    { title: "Dúo y universo", text: "Material conjunto y referencias visuales del mundo de Re:Zero." }
+  ]},
+  { id: "credits", kicker: "02 / CREDITS", title: "Créditos y derechos", text: "No se presentarán obras de terceros como propias. Las imágenes sin licencia o permiso claro no se incorporarán como recursos descargables ni se reutilizarán fuera de los usos permitidos.", note: "Todavía no hay una colección publicada: esta página define la estructura editorial antes de incorporar archivos autorizados." }
+];
+---
+<EditorialPage title="Galería" description="Galería fanmade de Rem, Ram y Re:Zero; colección en preparación." eyebrow="VISUAL COLLECTION" heading="Galería" lead="Una colección visual curada, con procedencia clara y respeto por la autoría." sections={sections} />
