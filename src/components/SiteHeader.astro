@@ -1,25 +1,23 @@
 ---
 const navItems = [
+  { label: "Inicio", href: "/" },
   { label: "Personajes", href: "/personajes" },
-  { label: "Cronología", href: "/cronologia" },
+  { label: "Historias", href: "/cronologia" },
   { label: "Galería", href: "/galeria" },
   { label: "Noticias", href: "/noticias" },
   { label: "Comunidad", href: "/comunidad" },
-  { label: "FAQ", href: "/faq" },
 ];
 const currentPath = Astro.url.pathname.replace(/\/$/, "") || "/";
 ---
 <header class="site-header">
   <a class="wordmark" href="/" aria-label="Rem Ram FanMade, inicio">
-    <span class="wordmark-mark" aria-hidden="true">R/R</span>
-    <span>REM & RAM <strong>FANMADE</strong></span>
+    <span class="wordmark-mark" aria-hidden="true"><span>R</span><i>/</i><b>R</b></span>
+    <span>REM <strong>&</strong> RAM <small>FANMADE</small></span>
   </a>
   <nav aria-label="Navegación principal">
     {navItems.map((item) => (
-      <a
-        href={item.href}
-        aria-current={currentPath === item.href || currentPath.startsWith(`${item.href}/`) ? "page" : undefined}
-      >{item.label}</a>
+      <a href={item.href} aria-current={currentPath === item.href || (item.href !== "/" && currentPath.startsWith(`${item.href}/`)) ? "page" : undefined}>{item.label}</a>
     ))}
+    <a class="nav-portal" href="/faq">Acerca <span aria-hidden="true">↗</span></a>
   </nav>
 </header>
