@@ -2,58 +2,71 @@
 import BaseLayout from "../layouts/BaseLayout.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import SiteFooter from "../components/SiteFooter.astro";
-import Button from "../components/Button.astro";
-import ArchiveCard from "../components/ArchiveCard.astro";
 
-const sectionItems = [
-  { number: "01", tag: "CHARACTER PROFILES", title: "Personajes", description: "Perfiles de Rem y Ram, relaciones y referencias.", href: "/personajes", wide: true },
-  { number: "02", tag: "STORY & TIMELINE", title: "Cronología", description: "Arcos, antecedentes y adaptaciones.", href: "/cronologia" },
-  { number: "03", tag: "GALLERY", title: "Galería", description: "Ilustraciones y colecciones con sus créditos.", href: "/galeria" },
-  { number: "04", tag: "PROJECT UPDATES", title: "Noticias", description: "Novedades y cambios de la web fanmade.", href: "/noticias" },
-  { number: "05", tag: "COMMUNITY", title: "Comunidad", description: "El futuro espacio para fans de Rem y Ram.", href: "/comunidad" },
-  { number: "06", tag: "HELP & INFO", title: "Preguntas frecuentes", description: "Información sobre la web, sus fuentes y derechos.", href: "/faq" },
+const sections = [
+  { id: "characters", index: "01", eyebrow: "MEET THE TWINS", title: "Rem & Ram", copy: "Dos hermanas oni con personalidades, historias y caminos propios.", href: "/personajes", cta: "Conocerlas", tone: "twins" },
+  { id: "story", index: "02", eyebrow: "THE STORY SO FAR", title: "Su historia", copy: "Recorre los acontecimientos y descubre cómo cambia su historia a través de Re:Zero.", href: "/cronologia", cta: "Ver cronología", tone: "story" },
+  { id: "gallery", index: "03", eyebrow: "VISUAL MOMENTS", title: "Momentos para recordar", copy: "Una futura colección visual dedicada a ambas, con créditos y procedencia de cada obra.", href: "/galeria", cta: "Visitar galería", tone: "gallery" },
+];
+const quickLinks = [
+  { title: "Noticias", copy: "Novedades del proyecto", href: "/noticias", mark: "✳" },
+  { title: "Comunidad", copy: "Un espacio para fans", href: "/comunidad", mark: "↗" },
+  { title: "Preguntas frecuentes", copy: "Sobre esta web fanmade", href: "/faq", mark: "?" },
 ];
 ---
-<BaseLayout title="Rem & Ram Fanmade" description="Web fanmade independiente dedicada a Rem, Ram y al universo de Re:Zero. Personajes, historias, galería y comunidad.">
+<BaseLayout title="Rem & Ram FanMade" description="Una web fanmade dedicada a Rem y Ram de Re:Zero. Descubre sus perfiles, historias, galería y comunidad.">
   <SiteHeader />
   <main id="contenido">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-index">REM & RAM FANMADE WEBSITE <span>— EST. 2026</span></div>
-      <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DOS HERMANAS, DOS IDENTIDADES</p>
-        <h1 id="hero-title">Two sides.<br /><span>One story.</span></h1>
-        <p class="hero-description">Una web fanmade independiente para celebrar a Rem y Ram, descubrir sus historias y compartir el universo de Re:Zero.</p>
-        <div class="hero-actions">
-          <Button href="#secciones" label="Explorar la web" arrow="down" />
-          <Button href="/comunidad" label="Conocer la comunidad" variant="quiet" />
+    <section class="rr-hero" aria-labelledby="hero-title">
+      <div class="rr-hero-glow rr-glow-rem"></div><div class="rr-hero-glow rr-glow-ram"></div>
+      <div class="rr-hero-top"><span>RE:ZERO — FAN PROJECT</span><span>REM <i>✦</i> RAM</span><span>EST. 2026</span></div>
+      <div class="rr-hero-main">
+        <div class="rr-hero-copy">
+          <p class="rr-kicker"><span></span> UN HOMENAJE A DOS HERMANAS</p>
+          <h1 id="hero-title">REM<span class="rr-x"> & </span><em>RAM</em><b>ふたりの物語</b></h1>
+          <p class="rr-hero-lead">Dos hermanas. Dos formas de ver el mundo. Un lugar para descubrir todo lo que hace especiales a Rem y Ram.</p>
+          <div class="rr-hero-ctas">
+            <a class="rr-button rr-button-light" href="/personajes">Descubrir a las gemelas <span>↗</span></a>
+            <a class="rr-text-link" href="#explorar">Explorar la web <span>↓</span></a>
+          </div>
+        </div>
+        <div class="rr-duo-art" aria-label="Composición gráfica inspirada en Rem y Ram">
+          <div class="rr-art-orbit rr-orbit-one"></div><div class="rr-art-orbit rr-orbit-two"></div>
+          <div class="rr-character-shape rr-rem-shape"><span>レム</span><b>REM</b><small>01 / BLUE</small></div>
+          <div class="rr-character-shape rr-ram-shape"><span>ラム</span><b>RAM</b><small>02 / PINK</small></div>
+          <div class="rr-art-center">双<br/><i>✦</i></div>
+          <span class="rr-art-stamp">TWIN<br/>SISTERS</span>
+          <span class="rr-art-caption">RE:ZERO<br/>STARTING LIFE IN ANOTHER WORLD</span>
         </div>
       </div>
-      <div class="hero-side" aria-label="Identidades visuales de Rem y Ram">
-        <div class="side-label">REM & RAM / 001</div>
-        <div class="duality-mark" aria-hidden="true"><span>R</span><i>/</i><span>R</span></div>
-        <div class="side-caption"><span class="blue-text">REM — 01</span><span class="pink-text">RAM — 02</span></div>
+      <div class="rr-hero-bottom"><span>BLUE HEART / REM</span><span>MADE BY FANS, FOR FANS</span><span>PINK HEART / RAM</span></div>
+    </section>
+
+    <section class="rr-welcome" aria-labelledby="welcome-title">
+      <div class="rr-welcome-mark">R<span>/</span>R</div>
+      <div class="rr-welcome-content"><p class="rr-kicker">WELCOME TO OUR LITTLE WORLD</p><h2 id="welcome-title">Una web hecha<br/>con cariño por <span>Rem y Ram.</span></h2></div>
+      <p class="rr-welcome-copy">Este proyecto independiente reúne información, historias y contenido dedicado a las gemelas oni de Re:Zero. Explora a tu ritmo y encuentra tu rincón favorito.</p>
+    </section>
+
+    <section class="rr-explore" id="explorar" aria-labelledby="explore-title">
+      <div class="rr-section-head"><div><p class="rr-kicker">TAKE A CLOSER LOOK</p><h2 id="explore-title">¿Qué quieres descubrir?</h2></div><span class="rr-side-note">EXPLORE / 01—03</span></div>
+      <div class="rr-feature-list">
+        {sections.map((item) => (
+          <a class:list={["rr-feature", `rr-feature-${item.tone}`]} href={item.href}>
+            <span class="rr-feature-index">{item.index}</span>
+            <div class="rr-feature-visual" aria-hidden="true"><span>{item.index === "01" ? "R/R" : item.index === "02" ? "物語" : "✧"}</span></div>
+            <div class="rr-feature-content"><p class="rr-kicker">{item.eyebrow}</p><h3>{item.title}</h3><p>{item.copy}</p><span class="rr-feature-cta">{item.cta} <b>↗</b></span></div>
+            <span class="rr-feature-arrow" aria-hidden="true">↗</span>
+          </a>
+        ))}
       </div>
-      <div class="hero-bottom"><span>REM & RAM FANMADE</span><span>INDEPENDENT FAN WEBSITE</span><span>01 / 08</span></div>
     </section>
-    <section class="intro-section" id="dualidad" aria-labelledby="duality-title">
-      <div class="section-kicker">01 / THE CONCEPT</div>
-      <div>
-        <h2 id="duality-title">Dos identidades.<br /><span>Una misma historia.</span></h2>
-        <p>Este proyecto fanmade nace para celebrar a Rem y Ram y ofrecer un espacio donde conocer sus perfiles, recorrer sus historias, disfrutar de contenido visual y compartir el entusiasmo por Re:Zero. Es una web independiente creada por fans, sin afiliación oficial con la franquicia.</p>
-      </div>
+
+    <section class="rr-quick" aria-label="Más secciones">
+      <div class="rr-quick-heading"><p class="rr-kicker">AND THERE'S MORE</p><h2>Quédate un rato.</h2><p>La historia no termina aquí.</p></div>
+      <div class="rr-quick-links">{quickLinks.map((item) => <a href={item.href}><span>{item.mark}</span><div><b>{item.title}</b><small>{item.copy}</small></div><i>↗</i></a>)}</div>
     </section>
-    <section class="archive-section" id="secciones" aria-labelledby="sections-title">
-      <div class="section-heading">
-        <div><div class="section-kicker">02 / EXPLORE</div><h2 id="sections-title">Explora la web</h2></div>
-        <span class="section-note">SECCIONES FANMADE</span>
-      </div>
-      <div class="archive-grid">{sectionItems.map((item) => <ArchiveCard {...item} />)}</div>
-    </section>
-    <section class="portal-band" id="proyecto" aria-labelledby="portal-title">
-      <div class="section-kicker">03 / COMMUNITY</div>
-      <div><h2 id="portal-title">Una web hecha<br />por fans, para fans.</h2><p>Un espacio para compartir opiniones, descubrir aportaciones y disfrutar de Rem y Ram con respeto por la comunidad y la autoría.</p></div>
-      <Button href="/comunidad" label="Conoce la comunidad" />
-    </section>
+    <section class="rr-disclaimer"><span>✦</span><p>Rem & Ram FanMade es un proyecto independiente de fans, sin afiliación oficial con Re:Zero ni con sus titulares de derechos.</p><span>✦</span></section>
   </main>
   <SiteFooter />
 </BaseLayout>
