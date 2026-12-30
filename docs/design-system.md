@@ -1,62 +1,128 @@
 # Sistema visual — Duality Archive
 
-**Estado:** primera base compartida de la Fase 2. No equivale a una auditoría de accesibilidad ni a la aprobación de la fase.
+**Versión:** 1.0 · **Estado:** implementación de Fase 2 en revisión técnica.
 
-## Dirección de arte
+## 1. Dirección de arte
 
-Duality Archive combina una interfaz editorial oscura con una identidad cromática dividida: azul frío para Rem y rosa suave para Ram. La interfaz prioriza lectura, jerarquía, espacios amplios y superficies discretas. No se utilizan tarjetas SaaS genéricas, neón dominante ni fondos morados.
+Duality Archive combina una interfaz editorial oscura con una identidad cromática dividida: azul frío para Rem y rosa suave para Ram. La experiencia prioriza lectura, jerarquía, espacios amplios y superficies discretas. Se evitan tarjetas SaaS genéricas, neón dominante y fondos morados.
 
-## Tokens
+La paleta identifica personajes y acentos, pero nunca debe ser el único medio para comunicar información, estados o acciones. El contenido editorial permanece en español; los rótulos técnicos breves pueden usar inglés como recurso de identidad.
 
-| Grupo | Token | Valor |
+## 2. Tokens de diseño
+
+### Color
+
+| Uso | Token | Valor |
 |---|---|---|
-| Superficies | `--color-canvas` | `#15171B` |
-| Superficies | `--color-surface` | `#1C2026` |
-| Superficies | `--color-surface-raised` | `#242A32` |
-| Texto | `--color-text` | `#EDF1F5` |
+| Fondo principal | `--color-canvas` | `#15171B` |
+| Superficie | `--color-surface` | `#1C2026` |
+| Superficie elevada | `--color-surface-raised` | `#242A32` |
+| Superficie suave | `--color-surface-soft` | `#2B323C` |
+| Texto principal | `--color-text` | `#EDF1F5` |
 | Texto secundario | `--color-text-muted` | `#A4ADBA` |
-| Rem | `--color-rem` | `#69B8F2` |
-| Ram | `--color-ram` | `#F09AB9` |
-| Estado | success / warning / danger | verde suave / ámbar / rojo suave |
-| Bordes | `--color-border` | blanco frío al 14% |
-| Tipografía | `--font-display` | Geologica |
-| Tipografía técnica | `--font-mono` | IBM Plex Mono |
+| Texto terciario | `--color-text-subtle` | `#778290` |
+| Acento Rem | `--color-rem` | `#69B8F2` |
+| Acento Rem fuerte | `--color-rem-strong` | `#9BD2FA` |
+| Acento Ram | `--color-ram` | `#F09AB9` |
+| Acento Ram fuerte | `--color-ram-strong` | `#FFC0D4` |
+| Éxito | `--color-success` | `#9BC9AD` |
+| Advertencia | `--color-warning` | `#E9C58B` |
+| Peligro | `--color-danger` | `#EE9B9B` |
+| Borde | `--color-border` | blanco frío al 14% |
+| Borde fuerte | `--color-border-strong` | blanco frío al 25% |
 
-La escala de espaciado usa `--space-1` a `--space-12`; radios compartidos: `--radius-sm` a `--radius-xl`. El ancho de contenido se controla con `--content-width`.
+### Tipografía
 
-## Patrones compartidos
+- **Geologica:** títulos, texto de interfaz y lectura general.
+- **IBM Plex Mono:** metadatos, índices, códigos y etiquetas editoriales.
+- Se declaran familias de respaldo de sistema. La interfaz no debe depender de que Google Fonts esté disponible.
+- Los títulos usan escalas fluidas con `clamp()`; el cuerpo conserva una lectura cómoda y alturas de línea generosas.
 
-- Navegación: marca estable, enlaces de una línea y desplazamiento horizontal accesible en pantallas pequeñas.
-- Botones: variantes primaria y discreta, altura mínima de 46 px y estados hover/focus.
-- Tarjetas: `.surface-card`, `.content-panel` y `.archive-item`.
-- Metadatos: `.meta-label` y etiquetas `.tag`, `.tag-rem`, `.tag-ram`.
-- Formularios: `.field` con etiquetas visibles, controles de ancho completo y foco identificable.
-- Avisos: `.notice` y variantes de warning/danger.
-- Contenedores: `.page-shell` y `.page-section`.
+### Espaciado, radios y profundidad
 
-## Responsive
+- Espaciado: `--space-1` a `--space-12`.
+- Radios: `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`.
+- Elevación: `--shadow-card`, de uso moderado y reservado a superficies que necesitan separación.
+- Ancho editorial: `--content-width`.
+- Foco: `--focus-ring`, compartido por enlaces y controles.
 
-- Escritorio: navegación en línea y composiciones de dos o tres columnas.
-- Hasta 900 px: reducción de separación y reorganización del bloque comunitario.
-- Hasta 760 px: navegación desplazable horizontalmente, hero y secciones en una columna.
-- Hasta 420 px: ajuste de tipografía, tarjetas y acciones a pantallas estrechas.
-- El documento conserva un mínimo de 320 px de ancho; se debe comprobar en navegador que no aparezca overflow horizontal.
+## 3. Contraste de la paleta
 
-## Accesibilidad y movimiento
+Cálculo de contraste relativo WCAG para los colores de texto/acento sobre los dos fondos principales. Son cálculos de pares de color sólidos; no certifican automáticamente el contraste de textos sobre imágenes, transparencias, gradientes o estados hover.
 
-- Idioma del documento: español.
-- Enlace para saltar al contenido principal.
-- Indicador de foco visible y contraste reforzado en texto secundario.
-- Etiquetas de navegación y estructura semántica en la portada.
-- Respeto de `prefers-reduced-motion`.
-- Los colores Rem/Ram no deben ser el único medio para comunicar estados o categorías.
+| Primer plano | Sobre canvas | Sobre surface |
+|---|---:|---:|
+| Texto principal `#EDF1F5` | 15.81:1 | 14.41:1 |
+| Texto secundario `#A4ADBA` | 7.92:1 | 7.22:1 |
+| Rem `#69B8F2` | 8.32:1 | 7.59:1 |
+| Rem fuerte `#9BD2FA` | 11.10:1 | 10.12:1 |
+| Ram `#F09AB9` | 8.57:1 | 7.81:1 |
+| Ram fuerte `#FFC0D4` | 11.74:1 | 10.70:1 |
 
-## Pendientes de verificación
+Los pares de texto mostrados superan 4.5:1 en estos fondos. Los bordes, indicadores no textuales, elementos translúcidos y combinaciones no incluidas necesitan evaluación contextual adicional.
 
-1. Ejecutar `npm run check` y `npm run build` en un entorno con dependencias instaladas.
-2. Verificar teclado, lector de pantalla, zoom al 200%, contraste WCAG y anchuras 320/375/768/1024 px.
-3. Confirmar comportamiento real de la navegación en dispositivos táctiles.
-4. Revisar la carga externa de Google Fonts y decidir fallback/autoalojamiento antes de producción.
-5. Aplicar estos patrones a páginas reales cuando avance la Fase 3.
+## 4. Componentes y contratos
 
-No se declara conformidad WCAG ni se reportan pruebas que todavía no se han ejecutado.
+### Componentes Astro
+
+- `SiteHeader.astro`: marca y navegación principal compartida. En móvil, la navegación se desplaza horizontalmente y mantiene los enlaces accesibles por teclado.
+- `SiteFooter.astro`: identidad, aviso de proyecto fanmade y año dinámico.
+- `Button.astro`: enlace con variantes `primary` y `quiet`; admite etiqueta y flecha decorativa. Solo debe usarse para navegación; acciones de formulario deben ser botones HTML reales.
+- `ArchiveCard.astro`: tarjeta editorial con número, categoría, título, descripción y destino.
+
+### Patrones CSS
+
+- Botones: `.button`, `.button-primary`, `.button-quiet`.
+- Tarjetas y paneles: `.surface-card`, `.content-panel`, `.archive-item`.
+- Metadatos: `.meta-label`, `.archive-tag`.
+- Etiquetas: `.tag`, `.tag-rem`, `.tag-ram`.
+- Formularios: `.field`, con etiqueta visible y controles de ancho completo.
+- Avisos: `.notice`, `.notice-warning`, `.notice-danger`.
+- Contenedores: `.page-shell`, `.page-section`, `.page-heading`.
+
+Los componentes deben conservar semántica HTML nativa, nombres accesibles, foco visible y estados textuales. No añadir interacciones solo visuales ni convertir elementos informativos en controles falsos.
+
+## 5. Responsive
+
+- **Escritorio:** navegación en línea; hero de dos columnas; secciones editoriales de dos o tres columnas.
+- **Hasta 900 px:** reducción de separación y reorganización de la banda comunitaria.
+- **Hasta 760 px:** navegación desplazable horizontalmente; hero y secciones en una columna.
+- **Hasta 420 px:** ajuste de tipografía, tarjetas y acciones para pantallas estrechas.
+- **Ancho mínimo de soporte:** 320 CSS px.
+- Las tarjetas usan columnas mínimas flexibles para evitar que el texto fuerce el ancho del viewport.
+
+## 6. Accesibilidad y movimiento
+
+- Documento en español (`lang="es"`).
+- Enlace visible al recibir foco para saltar al contenido principal.
+- Indicador de foco consistente y de alto contraste.
+- Navegación con nombre accesible.
+- Jerarquía de encabezados y regiones principales identificadas.
+- Texto alternativo o etiqueta accesible cuando el contenido visual comunique información.
+- Los colores Rem/Ram no son el único indicador de categoría o estado.
+- Respeto de `prefers-reduced-motion`; se eliminan desplazamientos y transiciones no esenciales.
+- Objetivos interactivos con altura mínima prevista de 44–46 px.
+- No se debe bloquear el zoom del navegador.
+
+## 7. Alcance de esta fase
+
+Incluido:
+- Tokens y fundamentos globales.
+- Tipografía y metadatos compartidos.
+- Header, footer, botones y tarjetas reutilizables.
+- Portada compuesta con componentes compartidos.
+- Responsive y estados de foco.
+- Documentación y workflow CI de validación.
+
+Fuera de alcance:
+- Construcción de las ocho páginas editoriales (Fase 3).
+- Portal funcional, autenticación, base de datos o panel de administración.
+- Recursos multimedia finales (Fase 4).
+- Auditoría completa de accesibilidad, rendimiento o seguridad (Fase 13).
+
+## 8. Verificación
+
+- CI: `npm run check` y `npm run build` mediante `.github/workflows/visual-system.yml`.
+- Revisiones manuales pendientes de navegador: teclado, lector de pantalla, zoom 200%, reflow, viewport 320/375/768/1024 px, interacción táctil y contraste sobre todos los estados.
+- La carga de Google Fonts sigue siendo externa; los fallbacks permiten lectura si el proveedor no responde. Evaluar autoalojamiento y privacidad antes de producción.
+- No se declara conformidad WCAG ni se reportan pruebas que no hayan sido ejecutadas.
