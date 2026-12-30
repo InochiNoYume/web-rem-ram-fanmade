@@ -1,17 +1,27 @@
 # Sistema visual — Duality Archive
 
-**Versión:** 1.0 · **Estado:** implementación de Fase 2 en revisión técnica.
+**Versión:** 1.1 · **Estado:** implementación de Fase 2 en revisión técnica.
 
 ## 1. Dirección de arte
 
 Duality Archive combina una interfaz editorial oscura con una identidad cromática dividida: azul frío para Rem y rosa suave para Ram. La experiencia prioriza lectura, jerarquía, espacios amplios y superficies discretas. Se evitan tarjetas SaaS genéricas, neón dominante y fondos morados.
+
+La dirección visual también toma como referencia el lenguaje de diseño del portafolio INOCHI del propietario: **Industrial Editorial + Digital Fantasy**. Esto significa una composición más expresiva y cuidada, con jerarquía tipográfica marcada, detalles gráficos de inspiración anime, gradientes controlados, superficies redondeadas y secciones con personalidad visual. No se copiará literalmente el portafolio ni se trasladarán sus contenidos; se adaptará su calidad visual al universo Rem/Ram y al propósito de archivo editorial.
+
+La mezcla debe conservar el carácter propio de Duality Archive:
+- Estructura editorial y orden visual como base.
+- Acentos azules y rosas para Rem y Ram.
+- Gradientes sutiles como recurso de profundidad, nunca como fondo dominante.
+- Imágenes y recursos anime solo cuando su procedencia y uso estén documentados.
+- Radios coherentes y superficies con profundidad moderada, sin convertir cada sección en una tarjeta.
+- Composiciones con ritmo visual, sin superposición de texto ni sacrificio de legibilidad.
+- Experiencia responsive que conserve la intención visual en móvil y escritorio.
 
 La paleta identifica personajes y acentos, pero nunca debe ser el único medio para comunicar información, estados o acciones. El contenido editorial permanece en español; los rótulos técnicos breves pueden usar inglés como recurso de identidad.
 
 ## 2. Tokens de diseño
 
 ### Color
-
 | Uso | Token | Valor |
 |---|---|---|
 | Fondo principal | `--color-canvas` | `#15171B` |
@@ -117,7 +127,7 @@ Incluido:
 - Documentación y workflow CI de validación.
 
 Fuera de alcance:
-- Construcción de las ocho páginas editoriales (Fase 3).
+- Construcción de las páginas editoriales (Fase 3).
 - Portal funcional, autenticación, base de datos o panel de administración.
 - Recursos multimedia finales (Fase 4).
 - Auditoría completa de accesibilidad, rendimiento o seguridad (Fase 13).
