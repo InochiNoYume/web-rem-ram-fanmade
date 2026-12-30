@@ -1,13 +1,15 @@
 ---
 import EditorialPage from "../../components/EditorialPage.astro";
 const sections = [
-  { id: "overview", kicker: "01 / PROFILE", title: "Perfil general", text: "Ram es la hermana gemela mayor de Rem y también trabaja en la mansión de Roswaal. Se reconoce por su cabello rosa y por una personalidad directa, segura y mordaz. Su historia está estrechamente conectada con su pasado como oni y con los acontecimientos que comparte con Rem." },
+  { id: "overview", kicker: "01 / PROFILE", title: "Perfil general", text: "Ram es la hermana gemela mayor de Rem y trabaja como sirvienta en la mansión de Roswaal. El perfil oficial del anime la identifica como una antigua prodigio del clan oni y señala que perdió su cuerno, junto con el poder que este le otorgaba. Este último dato pertenece a su trasfondo y se presenta aquí sin desarrollar escenas ni consecuencias argumentales." },
   { id: "relationships", kicker: "02 / CONNECTIONS", title: "Vínculos importantes", entries: [
-    { title: "Rem", text: "Su hermana gemela y uno de los vínculos fundamentales de su historia." },
-    { title: "Roswaal L. Mathers", text: "Su empleador y una figura relevante en su presente y sus decisiones." },
-    { title: "La mansión", text: "El espacio donde desarrolla sus tareas y mantiene buena parte de sus relaciones cotidianas." }
+    { title: "Rem", text: "Su hermana gemela menor y una relación fundamental en su historia." },
+    { title: "Roswaal L. Mathers", text: "Su empleador y una figura importante en su vida dentro de la mansión." },
+    { title: "La mansión", text: "El espacio donde trabaja y convive con Rem y los demás habitantes." }
   ]},
-  { id: "archive", kicker: "03 / ARCHIVE NOTES", title: "Notas de archivo", text: "La ficha se ampliará con referencias por arco, apariciones y material visual acreditado. Las interpretaciones se distinguirán de los datos confirmados en la obra.", note: "Aviso: otras secciones de la historia pueden revelar acontecimientos importantes. La cronología y el análisis detallado se incorporarán con señalización de spoilers." }
+  { id: "archive", kicker: "03 / ARCHIVE NOTES", title: "Criterio de archivo", text: "La ficha distingue los datos publicados por el sitio oficial de las interpretaciones del proyecto. Sus habilidades, relaciones y desarrollo se ampliarán por arco, indicando la continuidad y el nivel de spoiler.", entries: [
+    { label: "FUENTE PRIMARIA", title: "Perfil oficial del anime", text: "Referencia de personajes publicada en el sitio oficial de la adaptación animada.", href: "https://re-zero-anime.jp/tv/character/" }
+  ], note: "Ficha introductoria. Los detalles de su pasado se ampliarán únicamente con contexto y avisos de spoiler." }
 ];
 ---
-<EditorialPage title="Ram" description="Ficha fanmade de Ram, personaje de Re:Zero." eyebrow="CHARACTER FILE / RAM" heading="Ram" lead="Una ficha editorial dedicada a su identidad, relaciones y recorrido dentro de Re:Zero." notice="Ficha introductoria. Se evitarán detalles argumentales sensibles a spoilers hasta disponer de una clasificación por arco." sections={sections} />
+<EditorialPage title="Ram" description="Ficha fanmade de Ram, personaje de Re:Zero, con datos introductorios y referencia oficial." eyebrow="CHARACTER FILE / RAM" heading="Ram" lead="Una ficha editorial dedicada a su identidad, relaciones y recorrido dentro de Re:Zero." notice="Nivel de spoiler: bajo. Se menciona un dato general de su trasfondo, sin desarrollar acontecimientos." sections={sections} />
