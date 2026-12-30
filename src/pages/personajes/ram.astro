@@ -1,0 +1,13 @@
+---
+import EditorialPage from "../../../components/EditorialPage.astro";
+const sections = [
+  { id: "overview", kicker: "01 / PROFILE", title: "Perfil general", text: "Ram es la hermana gemela mayor de Rem y también trabaja en la mansión de Roswaal. Se reconoce por su cabello rosa y por una personalidad directa, segura y mordaz. Su historia está estrechamente conectada con su pasado como oni y con los acontecimientos que comparte con Rem." },
+  { id: "relationships", kicker: "02 / CONNECTIONS", title: "Vínculos importantes", entries: [
+    { title: "Rem", text: "Su hermana gemela y uno de los vínculos fundamentales de su historia." },
+    { title: "Roswaal L. Mathers", text: "Su empleador y una figura relevante en su presente y sus decisiones." },
+    { title: "La mansión", text: "El espacio donde desarrolla sus tareas y mantiene buena parte de sus relaciones cotidianas." }
+  ]},
+  { id: "archive", kicker: "03 / ARCHIVE NOTES", title: "Notas de archivo", text: "La ficha se ampliará con referencias por arco, apariciones y material visual acreditado. Las interpretaciones se distinguirán de los datos confirmados en la obra.", note: "Aviso: otras secciones de la historia pueden revelar acontecimientos importantes. La cronología y el análisis detallado se incorporarán con señalización de spoilers." }
+];
+---
+<EditorialPage title="Ram" description="Ficha fanmade de Ram, personaje de Re:Zero." eyebrow="CHARACTER FILE / RAM" heading="Ram" lead="Una ficha editorial dedicada a su identidad, relaciones y recorrido dentro de Re:Zero." notice="Ficha introductoria. Se evitarán detalles argumentales sensibles a spoilers hasta disponer de una clasificación por arco." sections={sections} />
