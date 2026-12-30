@@ -1,8 +1,8 @@
 ---
 interface Props {
-  active?: "home" | "archive" | "community";
+  active?: "archive" | "duality" | "project";
 }
-const { active = "home" } = Astro.props;
+const { active } = Astro.props;
 const navItems = [
   { label: "Archivo", href: "/#archivo", key: "archive" },
   { label: "Duality", href: "/#dualidad", key: "duality" },
