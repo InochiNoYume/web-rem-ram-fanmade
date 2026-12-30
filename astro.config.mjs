@@ -6,4 +6,6 @@ export default defineConfig({
   adapter: cloudflare(),
   site: "https://rem-ram.me",
   trailingSlash: "never",
+  // The project does not use Astro sessions; avoid provisioning a KV binding.
+  session: false,
 });
