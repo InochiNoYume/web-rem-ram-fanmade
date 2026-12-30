@@ -6,7 +6,7 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 |---|---|---|
 | 1. Arquitectura y preparación | Estructura, stack, documentación, compatibilidad y convenciones | Proyecto inicial reproducible y decisiones técnicas documentadas |
 | 2. Sistema visual | Tokens, tipografía, componentes, navegación y responsive | Sistema visual compartido implementado, compilado y con validación documentada |
-| 3. Web pública | Ocho páginas editoriales | Rutas completas, navegación y contenido fundamentado |
+| 3. Web pública | Nueve rutas públicas editoriales | Rutas completas, navegación y contenido fundamentado |
 | 4. Multimedia | Vídeo ambiental, fallback, controles y optimización | Recursos autorizados y respeto por reduced-motion |
 | 5. D1 y migraciones | Esquema relacional, índices, claves y migraciones | Migraciones aplicables y verificadas |
 | 6. Backend y API | Servicios, endpoints, validación y errores | API persistente y validada |
@@ -32,7 +32,7 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 
 - **Fase 1 — Arquitectura y preparación:** configuración base en PR #1. CI y validación técnica pendientes de confirmación.
 - **Fase 2 — Sistema visual:** componentes y estilos compartidos en PR #2. CI y pruebas manuales pendientes.
-- **Fase 3 — Web pública:** primera implementación de las ocho rutas editoriales en PR #3. Validación de Astro/build y revisión de contenido pendientes.
+- **Fase 3 — Web pública:** nueve rutas implementadas en PR #3. Se mejoraron las fichas introductorias, los criterios de fuentes y la indicación semántica de la navegación. CI y revisión manual siguen pendientes.
 - **Fases 4–14:** no implementadas todavía. La comunidad de esta fase es una página informativa, no un portal funcional.
 
 ## Evidencias de Fase 3
@@ -42,7 +42,7 @@ Rutas creadas:
 - `/personajes` — índice de personajes.
 - `/personajes/rem` — ficha introductoria de Rem.
 - `/personajes/ram` — ficha introductoria de Ram.
-- `/cronologia` — estructura de cronología.
+- `/cronologia` — criterios y estructura de cronología.
 - `/galeria` — política y estructura de colección visual.
 - `/noticias` — estado de novedades, sin publicaciones ficticias.
 - `/comunidad` — información del futuro portal, sin simular autenticación.
@@ -50,12 +50,12 @@ Rutas creadas:
 
 Componentes:
 - `src/components/EditorialPage.astro`: plantilla compartida para páginas editoriales.
-- `src/components/SiteHeader.astro`: navegación a rutas reales del archivo.
+- `src/components/SiteHeader.astro`: navegación a rutas reales e indicación de página actual con `aria-current`.
 - `src/styles/global.css`: estilos editoriales responsive.
 
 Límites y pendientes:
-- El contenido de personajes es introductorio y debe ampliarse con referencias verificables.
-- La cronología no contiene fechas ni sucesos detallados todavía.
+- Las fichas de Rem y Ram son introductorias y enlazan al perfil oficial del anime; el análisis por arco queda pendiente.
+- La cronología no contiene todavía una secuencia detallada de acontecimientos.
 - Galería y noticias no incluyen contenido dinámico ni archivos de terceros.
 - Comunidad no ofrece registro, perfiles ni publicaciones; requiere fases posteriores.
-- No se han ejecutado aún las comprobaciones automatizadas de esta rama ni pruebas manuales de navegador.
+- Las comprobaciones automatizadas de la rama y las pruebas manuales de navegador no tienen aún resultados confirmados.
