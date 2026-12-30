@@ -19,15 +19,16 @@ Construir una plataforma editorial y comunitaria completa con:
 - Administración: contenido editorial, usuarios, roles, moderación, reportes, configuración y auditoría.
 - Backend único en Cloudflare Workers, base de datos D1 y almacenamiento R2.
 
-## Stack previsto
+## Stack y despliegue
 
-- Astro + TypeScript.
-- Cloudflare Workers.
-- Cloudflare D1 para datos estructurados.
-- Cloudflare R2 para archivos.
-- GitHub para control de versiones.
+- Astro 6 + TypeScript.
+- Cloudflare Workers con Workers Static Assets (no Cloudflare Pages).
+- Cloudflare D1 para datos estructurados (pendiente de crear y enlazar).
+- Cloudflare R2 para archivos (pendiente de crear y enlazar).
+- Wrangler 4 para desarrollo, tipado y despliegue.
+- GitHub para control de versiones y CI.
 
-La configuración final de dependencias y bindings se validará durante la fase técnica. No se guardarán datos de usuarios o publicaciones en memoria ni en archivos JSON como sustituto de D1.
+`wrangler.jsonc` apunta al Worker generado por el adaptador Astro y sirve los archivos de `dist` mediante el binding `ASSETS`. Los bindings de D1 y R2 se incorporarán cuando existan los recursos reales. No se guardarán datos de usuarios o publicaciones en memoria ni en archivos JSON como sustituto de D1.
 
 ## Desarrollo local
 
@@ -52,7 +53,9 @@ npm run build
 
 ## Configuración Cloudflare
 
-Los identificadores de D1, nombres reales de buckets y secretos se incorporarán únicamente después de crear los recursos en la cuenta Cloudflare correspondiente. No se inventan IDs ni credenciales.
+La configuración base de Workers Static Assets está en `wrangler.jsonc`. Para preparar el entorno local, instala dependencias y ejecuta `npm run dev`. `npm run cf-typegen` genera los tipos de bindings una vez que se definan en la configuración.
+
+Los identificadores de D1, nombres reales de buckets y secretos se incorporarán únicamente después de crear los recursos en la cuenta Cloudflare correspondiente. No se inventan IDs ni credenciales. El script `npm run deploy` está preparado, pero no se ha ejecutado: no se autoriza aquí ningún despliegue ni cambio DNS.
 
 ## Principios obligatorios
 
