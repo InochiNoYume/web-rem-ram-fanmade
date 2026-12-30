@@ -18,7 +18,7 @@ Workflow: `.github/workflows/visual-system.yml`.
 ## Revisión de implementación
 
 - [x] Tokens de color, tipografía, espacio, radios y foco.
-- [x] Componentes Astro reutilizables para header, footer, botones y tarjetas.
+- [x] Componentes Astro reutilizables para header, footer, botones, tarjetas, campos y avisos.
 - [x] Portada compuesta mediante componentes compartidos.
 - [x] Navegación móvil con desplazamiento horizontal.
 - [x] Enlace para saltar al contenido principal.
