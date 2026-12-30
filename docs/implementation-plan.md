@@ -22,7 +22,6 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 ## Reglas de trabajo
 
 - Trabajar en ramas de funcionalidad y Pull Requests cuando el cambio lo justifique.
-- No sobrescribir trabajo existente ni forzar cambios de rama.
 - Ejecutar `npm run check` y `npm run build` cuando el entorno esté disponible.
 - No afirmar que los tests pasaron si no se ejecutaron.
 - Separar claramente pruebas locales, simuladas y pruebas contra Cloudflare real.
@@ -31,16 +30,32 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 
 ## Estado de trabajo
 
-- **Fase 1 — Arquitectura y preparación:** implementación inicial en PR #1; CI y validación técnica deben confirmarse antes de cerrarla.
-- **Fase 2 — Sistema visual:** implementación compartida en PR #2; CI y comprobaciones manuales documentadas en `docs/phase-2-validation.md`.
-- D1, R2, autenticación, API y portal todavía no implementados.
+- **Fase 1 — Arquitectura y preparación:** configuración base en PR #1. CI y validación técnica pendientes de confirmación.
+- **Fase 2 — Sistema visual:** componentes y estilos compartidos en PR #2. CI y pruebas manuales pendientes.
+- **Fase 3 — Web pública:** primera implementación de las ocho rutas editoriales en PR #3. Validación de Astro/build y revisión de contenido pendientes.
+- **Fases 4–14:** no implementadas todavía. La comunidad de esta fase es una página informativa, no un portal funcional.
 
-## Evidencias de Fase 2
+## Evidencias de Fase 3
 
-- `docs/design-system.md`: tokens, tipografía, contraste calculado, patrones, responsive y accesibilidad.
-- `docs/phase-2-validation.md`: registro de comprobaciones y criterios de cierre.
-- `src/styles/global.css`: tokens y patrones globales reutilizables.
-- `src/layouts/BaseLayout.astro`: tipografías y metadatos compartidos.
-- `src/components/`: header, footer, botones y tarjetas compartidas.
-- `src/pages/index.astro`: portada compuesta con componentes reutilizables.
-- `.github/workflows/visual-system.yml`: validación de Astro y build.
+Rutas creadas:
+- `/` — portada.
+- `/personajes` — índice de personajes.
+- `/personajes/rem` — ficha introductoria de Rem.
+- `/personajes/ram` — ficha introductoria de Ram.
+- `/cronologia` — estructura de cronología.
+- `/galeria` — política y estructura de colección visual.
+- `/noticias` — estado de novedades, sin publicaciones ficticias.
+- `/comunidad` — información del futuro portal, sin simular autenticación.
+- `/faq` — preguntas frecuentes.
+
+Componentes:
+- `src/components/EditorialPage.astro`: plantilla compartida para páginas editoriales.
+- `src/components/SiteHeader.astro`: navegación a rutas reales del archivo.
+- `src/styles/global.css`: estilos editoriales responsive.
+
+Límites y pendientes:
+- El contenido de personajes es introductorio y debe ampliarse con referencias verificables.
+- La cronología no contiene fechas ni sucesos detallados todavía.
+- Galería y noticias no incluyen contenido dinámico ni archivos de terceros.
+- Comunidad no ofrece registro, perfiles ni publicaciones; requiere fases posteriores.
+- No se han ejecutado aún las comprobaciones automatizadas de esta rama ni pruebas manuales de navegador.
