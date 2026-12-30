@@ -1,0 +1,13 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "scope", kicker: "01 / SCOPE", title: "Una cronología responsable", text: "La historia de Re:Zero se desarrolla en distintos arcos y formatos. Para evitar mezclar continuidades, esta cronología distinguirá acontecimientos de las novelas, adaptaciones animadas y material complementario cuando se incorporen referencias verificables." },
+  { id: "stages", kicker: "02 / STRUCTURE", title: "Cómo se organizará", entries: [
+    { label: "ANTES DE LA HISTORIA PRINCIPAL", title: "Antecedentes", text: "Contexto de personajes y sucesos previos relevantes, con avisos de spoilers." },
+    { label: "RECORRIDO NARRATIVO", title: "Arcos", text: "Acontecimientos ordenados por arco, sin asumir fechas que la obra no establezca." },
+    { label: "OTROS FORMATOS", title: "Adaptaciones", text: "Notas para diferenciar novelas, anime y publicaciones complementarias." }
+  ]},
+  { id: "editorial-policy", kicker: "03 / EDITORIAL POLICY", title: "Criterio de publicación", text: "No se asignarán fechas exactas ni se presentarán teorías como canon. Cada entrada futura indicará su fuente y nivel de spoiler.", note: "La cronología detallada está pendiente de documentación y revisión editorial." }
+];
+---
+<EditorialPage title="Cronología" description="Estructura de la cronología fanmade de Re:Zero." eyebrow="WORLD & TIMELINE" heading="Cronología" lead="Un mapa narrativo para situar acontecimientos, arcos y adaptaciones sin confundir sus continuidades." sections={sections} />
