@@ -1,0 +1,13 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "space", kicker: "01 / COMMUNITY SPACE", title: "Un espacio para compartir", text: "La comunidad está pensada para reunir conversaciones, aportaciones y recomendaciones relacionadas con Rem, Ram y Re:Zero. La participación deberá respetar a otras personas, la privacidad y los derechos de autor." },
+  { id: "features", kicker: "02 / PLANNED FEATURES", title: "Funciones previstas", entries: [
+    { title: "Perfiles", text: "Identidad pública configurable y controles de privacidad." },
+    { title: "Publicaciones", text: "Espacio para compartir opiniones y aportaciones." },
+    { title: "Moderación", text: "Normas, reportes y herramientas para mantener un entorno respetuoso." }
+  ]},
+  { id: "availability", kicker: "03 / STATUS", title: "Estado actual", text: "El portal comunitario todavía no está habilitado. No existe registro, inicio de sesión ni publicación de contenido en esta etapa. Estas funciones requieren backend, base de datos, autenticación y controles de seguridad.", note: "No introduzcas contraseñas ni datos personales en esta página. Cuando el portal esté disponible, se publicarán sus normas y política de privacidad." }
+];
+---
+<EditorialPage title="Comunidad" description="Información sobre el futuro portal comunitario fanmade." eyebrow="COMMUNITY SPACE" heading="Comunidad" lead="Un futuro punto de encuentro para compartir ideas y aportaciones con respeto." sections={sections} />
