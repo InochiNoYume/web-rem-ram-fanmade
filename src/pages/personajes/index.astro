@@ -1,0 +1,11 @@
+---
+import EditorialPage from "../../components/EditorialPage.astro";
+const sections = [
+  { id: "duo", kicker: "01 / THE TWINS", title: "Dos hermanas, dos caminos", text: "Rem y Ram son hermanas gemelas oni vinculadas a la mansión de Roswaal. Sus historias, temperamentos y decisiones se desarrollan de forma distinta a lo largo de Re:Zero. Esta sección funciona como índice y punto de partida para sus fichas individuales.", entries: [
+    { label: "PERSONAJE / 001", title: "Rem", text: "Una mirada a su carácter, vínculos y recorrido narrativo.", href: "/personajes/rem" },
+    { label: "PERSONAJE / 002", title: "Ram", text: "Una mirada a su carácter, vínculos y recorrido narrativo.", href: "/personajes/ram" }
+  ]},
+  { id: "reading", kicker: "02 / READING GUIDE", title: "Cómo leer estas fichas", text: "Las fichas separan los datos generales de la interpretación del proyecto. Los acontecimientos importantes pueden contener spoilers de novelas, anime y otras adaptaciones; consulta los avisos de cada sección antes de continuar.", note: "Este archivo es fanmade y no sustituye las obras originales ni sus materiales oficiales." }
+];
+---
+<EditorialPage title="Personajes" description="Índice fanmade de personajes de Rem y Ram en Re:Zero." eyebrow="CHARACTER INDEX / 001—002" heading="Personajes" lead="Dos hermanas. Dos perspectivas. Un archivo para explorar sus historias con contexto y respeto por la obra original." sections={sections} />

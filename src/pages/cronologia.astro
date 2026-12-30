@@ -1,0 +1,15 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "scope", kicker: "01 / SCOPE", title: "Una cronología responsable", text: "Re:Zero cuenta con novelas y adaptaciones que no siempre presentan la información en el mismo orden ni con el mismo nivel de detalle. Esta cronología distinguirá la continuidad de las novelas de la adaptación animada y del material complementario. No se asignarán fechas internas si la obra no las establece." },
+  { id: "stages", kicker: "02 / STRUCTURE", title: "Cómo se organizará", entries: [
+    { label: "CONTEXTO", title: "Antecedentes", text: "Información previa necesaria para comprender el escenario y a sus personajes. Las revelaciones se marcarán con su nivel de spoiler." },
+    { label: "RECORRIDO NARRATIVO", title: "Arcos", text: "Acontecimientos ordenados por arco y por continuidad, con referencias al volumen, capítulo o episodio cuando puedan verificarse." },
+    { label: "ADAPTACIONES", title: "Comparación de formatos", text: "Notas para identificar diferencias entre novelas, anime y publicaciones complementarias, sin presentar una adaptación como sustituto de la fuente original." }
+  ]},
+  { id: "sources", kicker: "03 / SOURCES", title: "Fuentes y verificación", text: "Cada entrada futura deberá enlazar una referencia identificable. Se priorizarán materiales oficiales de la obra y se indicará cuándo una observación corresponde a una interpretación editorial.", entries: [
+    { label: "FUENTE OFICIAL", title: "Sitio del anime", text: "Punto de referencia para personajes y materiales publicados por la adaptación animada.", href: "https://re-zero-anime.jp/tv/" }
+  ], note: "La cronología detallada aún no está publicada: primero requiere documentación por arco, revisión de continuidad y señalización de spoilers." }
+];
+---
+<EditorialPage title="Cronología" description="Cronología fanmade de los acontecimientos y arcos de Re:Zero." eyebrow="STORY & TIMELINE" heading="Cronología" lead="Un recorrido por los acontecimientos, arcos y adaptaciones de Re:Zero, con contexto y avisos de spoiler." sections={sections} />

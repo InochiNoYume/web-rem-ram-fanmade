@@ -1,0 +1,12 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "updates", kicker: "01 / LATEST UPDATES", title: "Novedades de la web", text: "Aquí aparecerán actualizaciones del proyecto, nuevos perfiles, mejoras de la galería, correcciones y publicaciones relevantes para la comunidad.", note: "Aún no hay publicaciones disponibles. Las noticias se habilitarán cuando exista el flujo editorial y de administración; no se mostrarán entradas ficticias ni fechas inventadas." },
+  { id: "standards", kicker: "02 / EDITORIAL STANDARD", title: "Qué publicaremos", entries: [
+    { title: "Actualizaciones", text: "Cambios relevantes en secciones, diseño y funcionalidades." },
+    { title: "Contenido fanmade", text: "Nuevos perfiles, guías y materiales correctamente atribuidos." },
+    { title: "Comunidad", text: "Anuncios y actividades cuando el portal esté operativo." }
+  ]}
+];
+---
+<EditorialPage title="Noticias" description="Novedades y actualizaciones de la web fanmade Rem & Ram." eyebrow="NEWS / UPDATES" heading="Noticias" lead="Novedades de la web fanmade, mejoras y contenido nuevo, con información clara y fechada." sections={sections} />

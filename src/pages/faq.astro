@@ -1,0 +1,18 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "project", kicker: "01 / THE PROJECT", title: "Sobre Rem & Ram FanMade", entries: [
+    { title: "¿Es un sitio oficial?", text: "No. Es una web fanmade independiente y no está afiliada ni respaldada por los titulares de Re:Zero." },
+    { title: "¿Qué contiene?", text: "Perfiles de personajes, cronología, galería y novedades. El portal comunitario se contempla para una fase posterior." },
+    { title: "¿El contenido puede tener spoilers?", text: "Sí. Las páginas introductorias procuran evitarlos; las futuras entradas por arco indicarán de forma visible su nivel de spoiler." }
+  ]},
+  { id: "rights", kicker: "02 / RIGHTS & SOURCES", title: "Fuentes y derechos", entries: [
+    { title: "¿Quién posee Re:Zero?", text: "La obra, sus personajes y materiales oficiales pertenecen a sus respectivos autores, editoriales, estudios y titulares de derechos. Este proyecto no reclama su propiedad." },
+    { title: "¿Cómo se comprueban los datos?", text: "Se priorizarán perfiles y publicaciones oficiales. Las interpretaciones de la comunidad se identificarán como tales y no se presentarán como canon." },
+    { title: "¿Puedo enviar una imagen?", text: "Cuando se habiliten aportaciones, se solicitará confirmar autoría o permiso y proporcionar la fuente original. La atribución por sí sola no sustituye una licencia o autorización." },
+    { title: "¿Cómo se corrige un dato?", text: "El canal de contacto editorial se definirá antes de habilitar aportaciones. No se publicarán datos personales de colaboradores." }
+  ]},
+  { id: "status", kicker: "03 / STATUS", title: "Estado de la web", text: "La web fanmade está en construcción. Algunas páginas son estructuras iniciales; no representan funciones dinámicas ya disponibles. Actualmente no ofrece registro, inicio de sesión ni publicación de contenido." }
+];
+---
+<EditorialPage title="Preguntas frecuentes" description="Preguntas frecuentes sobre la web fanmade Rem & Ram." eyebrow="FAN WEBSITE / FAQ" heading="Preguntas frecuentes" lead="Respuestas sobre el proyecto, el contenido, las fuentes y el estado de sus funciones." sections={sections} />

@@ -1,0 +1,44 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import SiteHeader from "./SiteHeader.astro";
+import SiteFooter from "./SiteFooter.astro";
+
+interface Entry { label?: string; title: string; text: string; href?: string; }
+interface Section { id?: string; kicker: string; title: string; text?: string; entries?: Entry[]; note?: string; }
+interface Props { title: string; description: string; eyebrow: string; heading: string; lead: string; sections: Section[]; notice?: string; }
+const { title, description, eyebrow, heading, lead, sections, notice } = Astro.props;
+---
+<BaseLayout title={title} description={description}>
+  <SiteHeader />
+  <main id="contenido" class="editorial-page">
+    <header class="editorial-hero">
+      <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span>{eyebrow}</p>
+      <h1>{heading}</h1>
+      <p class="editorial-lead">{lead}</p>
+      {notice && <p class="editorial-notice">{notice}</p>}
+    </header>
+    {sections.map((section) => (
+      <section class="editorial-section" id={section.id} aria-labelledby={section.id ? `${section.id}-title` : undefined}>
+        <div class="section-kicker">{section.kicker}</div>
+        <div class="editorial-section-content">
+          <h2 id={section.id ? `${section.id}-title` : undefined}>{section.title}</h2>
+          {section.text && <p>{section.text}</p>}
+          {section.entries && (
+            <div class="editorial-entry-grid">
+              {section.entries.map((entry) => (
+                <article class="editorial-entry">
+                  {entry.label && <span class="meta-label">{entry.label}</span>}
+                  <h3>{entry.title}</h3>
+                  <p>{entry.text}</p>
+                  {entry.href && <a class="text-link" href={entry.href}>Explorar <span aria-hidden="true">↗</span></a>}
+                </article>
+              ))}
+            </div>
+          )}
+          {section.note && <p class="editorial-note">{section.note}</p>}
+        </div>
+      </section>
+    ))}
+  </main>
+  <SiteFooter />
+</BaseLayout>
