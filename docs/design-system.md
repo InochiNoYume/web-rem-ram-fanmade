@@ -69,6 +69,8 @@ Los pares de texto mostrados superan 4.5:1 en estos fondos. Los bordes, indicado
 - `SiteFooter.astro`: identidad, aviso de proyecto fanmade y año dinámico.
 - `Button.astro`: enlace con variantes `primary` y `quiet`; admite etiqueta y flecha decorativa. Solo debe usarse para navegación; acciones de formulario deben ser botones HTML reales.
 - `ArchiveCard.astro`: tarjeta editorial con número, categoría, título, descripción y destino.
+- `FormField.astro`: campo de entrada con etiqueta asociada, ayuda, requerido y error anunciado.
+- `Notice.astro`: aviso informativo, advertencia o error con semántica de estado apropiada.
 
 ### Patrones CSS
 
@@ -109,7 +111,7 @@ Los componentes deben conservar semántica HTML nativa, nombres accesibles, foco
 Incluido:
 - Tokens y fundamentos globales.
 - Tipografía y metadatos compartidos.
-- Header, footer, botones y tarjetas reutilizables.
+- Header, footer, botones, tarjetas, campos y avisos reutilizables.
 - Portada compuesta con componentes compartidos.
 - Responsive y estados de foco.
 - Documentación y workflow CI de validación.
