@@ -1,0 +1,74 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+<BaseLayout title="Duality Archive" description="Un archivo fanmade dedicado a Rem, Ram y al universo de Re:Zero.">
+  <header class="site-header">
+    <a class="wordmark" href="/" aria-label="Rem Ram FanMade, inicio">
+      <span class="wordmark-mark" aria-hidden="true">R/R</span>
+      <span>DUALITY <strong>ARCHIVE</strong></span>
+    </a>
+    <nav aria-label="Navegación principal">
+      <a href="#archivo">Archivo</a>
+      <a href="#dualidad">Duality</a>
+      <a href="#proyecto">Proyecto</a>
+      <a class="nav-portal" href="/portal">Portal <span aria-hidden="true">↗</span></a>
+    </nav>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-index">FANMADE DIGITAL ARCHIVE <span>— EST. 2026</span></div>
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="status-dot"></span> UN ARCHIVO, DOS IDENTIDADES</p>
+        <h1 id="hero-title">Two sides.<br /><span>One story.</span></h1>
+        <p class="hero-description">Un espacio independiente para explorar, descubrir y compartir el universo de Rem y Ram dentro de Re:Zero.</p>
+        <div class="hero-actions">
+          <a class="button button-primary" href="#archivo">Explorar archivo <span aria-hidden="true">↘</span></a>
+          <a class="button button-quiet" href="/portal">Acceder al portal <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+      <div class="hero-side" aria-label="Identidades visuales">
+        <div class="side-label">ARCHIVE / 001</div>
+        <div class="duality-mark"><span>R</span><i>/</i><span>R</span></div>
+        <div class="side-caption"><span class="blue-text">REM — 01</span><span class="pink-text">RAM — 02</span></div>
+      </div>
+      <div class="hero-bottom"><span>REM RAM FANMADE</span><span>INDEPENDENT FAN PROJECT</span><span>01 / 08</span></div>
+    </section>
+
+    <section class="intro-section" id="dualidad">
+      <div class="section-kicker">01 / THE CONCEPT</div>
+      <div>
+        <h2>Dos identidades.<br /><span>Un mismo archivo.</span></h2>
+        <p>Duality Archive nace como un proyecto fanmade para reunir información, material visual y conversaciones de la comunidad en una experiencia editorial coherente. La identidad Rem/Ram inspira el lenguaje visual; el contenido se construirá con fuentes y créditos verificables.</p>
+      </div>
+    </section>
+
+    <section class="archive-section" id="archivo">
+      <div class="section-heading">
+        <div><div class="section-kicker">02 / EXPLORE</div><h2>Explora el archivo</h2></div>
+        <span class="section-note">SECCIONES DEL PROYECTO</span>
+      </div>
+      <div class="archive-grid">
+        <a class="archive-item archive-wide" href="/personajes"><span class="archive-number">01</span><div><span class="archive-tag">CHARACTER INDEX</span><h3>Personajes</h3><p>Perfiles, relaciones y referencias.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/universo"><span class="archive-number">02</span><div><span class="archive-tag">WORLD & TIMELINE</span><h3>Universo</h3><p>Arcos, adaptaciones y cronologías.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/galeria"><span class="archive-number">03</span><div><span class="archive-tag">VISUAL COLLECTION</span><h3>Galería</h3><p>Imágenes con autoría y procedencia.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/multimedia"><span class="archive-number">04</span><div><span class="archive-tag">MOVING IMAGE</span><h3>Multimedia</h3><p>Vídeos y material promocional.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/comunidad"><span class="archive-number">05</span><div><span class="archive-tag">COMMUNITY SPACE</span><h3>Comunidad</h3><p>Publicaciones y aportaciones.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/guia"><span class="archive-number">06</span><div><span class="archive-tag">REFERENCE DESK</span><h3>Guía</h3><p>Preguntas, glosario y referencias.</p></div><span class="archive-arrow">↗</span></a>
+        <a class="archive-item" href="/acerca"><span class="archive-number">07</span><div><span class="archive-tag">ABOUT THE PROJECT</span><h3>Acerca</h3><p>Propósito, créditos y derechos.</p></div><span class="archive-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="portal-band" id="proyecto">
+      <div class="section-kicker">03 / COMMUNITY</div>
+      <div><h2>El archivo también<br />lo construye la comunidad.</h2><p>Un espacio para compartir opiniones, descubrir aportaciones y participar respetando la autoría y las normas.</p></div>
+      <a class="button button-primary" href="/portal">Accede al portal <span aria-hidden="true">↗</span></a>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <a class="wordmark" href="/"><span class="wordmark-mark">R/R</span><span>DUALITY <strong>ARCHIVE</strong></span></a>
+    <p>Proyecto fanmade independiente. Re:Zero y sus personajes pertenecen a sus respectivos titulares.</p>
+    <span>© 2026 REM RAM FANMADE</span>
+  </footer>
+</BaseLayout>
