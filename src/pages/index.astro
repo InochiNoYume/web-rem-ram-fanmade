@@ -5,54 +5,54 @@ import SiteFooter from "../components/SiteFooter.astro";
 import Button from "../components/Button.astro";
 import ArchiveCard from "../components/ArchiveCard.astro";
 
-const archiveItems = [
-  { number: "01", tag: "CHARACTER INDEX", title: "Personajes", description: "Perfiles de Rem y Ram, relaciones y referencias.", href: "/personajes", wide: true },
-  { number: "02", tag: "WORLD & TIMELINE", title: "Cronología", description: "Arcos, antecedentes y adaptaciones.", href: "/cronologia" },
-  { number: "03", tag: "VISUAL COLLECTION", title: "Galería", description: "Colecciones con procedencia y créditos.", href: "/galeria" },
-  { number: "04", tag: "PROJECT UPDATES", title: "Noticias", description: "Novedades y cambios del archivo.", href: "/noticias" },
-  { number: "05", tag: "COMMUNITY SPACE", title: "Comunidad", description: "El futuro espacio de participación.", href: "/comunidad" },
-  { number: "06", tag: "REFERENCE DESK", title: "Preguntas frecuentes", description: "Proyecto, fuentes y derechos.", href: "/faq" },
+const sectionItems = [
+  { number: "01", tag: "CHARACTER PROFILES", title: "Personajes", description: "Perfiles de Rem y Ram, relaciones y referencias.", href: "/personajes", wide: true },
+  { number: "02", tag: "STORY & TIMELINE", title: "Cronología", description: "Arcos, antecedentes y adaptaciones.", href: "/cronologia" },
+  { number: "03", tag: "GALLERY", title: "Galería", description: "Ilustraciones y colecciones con sus créditos.", href: "/galeria" },
+  { number: "04", tag: "PROJECT UPDATES", title: "Noticias", description: "Novedades y cambios de la web fanmade.", href: "/noticias" },
+  { number: "05", tag: "COMMUNITY", title: "Comunidad", description: "El futuro espacio para fans de Rem y Ram.", href: "/comunidad" },
+  { number: "06", tag: "HELP & INFO", title: "Preguntas frecuentes", description: "Información sobre la web, sus fuentes y derechos.", href: "/faq" },
 ];
 ---
-<BaseLayout title="Duality Archive" description="Un archivo fanmade dedicado a Rem, Ram y al universo de Re:Zero.">
+<BaseLayout title="Rem & Ram Fanmade" description="Web fanmade independiente dedicada a Rem, Ram y al universo de Re:Zero. Personajes, historias, galería y comunidad.">
   <SiteHeader />
   <main id="contenido">
     <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-index">FANMADE DIGITAL ARCHIVE <span>— EST. 2026</span></div>
+      <div class="hero-index">REM & RAM FANMADE WEBSITE <span>— EST. 2026</span></div>
       <div class="hero-copy">
-        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> UN ARCHIVO, DOS IDENTIDADES</p>
+        <p class="eyebrow"><span class="status-dot" aria-hidden="true"></span> DOS HERMANAS, DOS IDENTIDADES</p>
         <h1 id="hero-title">Two sides.<br /><span>One story.</span></h1>
-        <p class="hero-description">Un espacio independiente para explorar, descubrir y compartir el universo de Rem y Ram dentro de Re:Zero.</p>
+        <p class="hero-description">Una web fanmade independiente para celebrar a Rem y Ram, descubrir sus historias y compartir el universo de Re:Zero.</p>
         <div class="hero-actions">
-          <Button href="#archivo" label="Explorar archivo" arrow="down" />
+          <Button href="#secciones" label="Explorar la web" arrow="down" />
           <Button href="/comunidad" label="Conocer la comunidad" variant="quiet" />
         </div>
       </div>
-      <div class="hero-side" aria-label="Identidades visuales">
-        <div class="side-label">ARCHIVE / 001</div>
+      <div class="hero-side" aria-label="Identidades visuales de Rem y Ram">
+        <div class="side-label">REM & RAM / 001</div>
         <div class="duality-mark" aria-hidden="true"><span>R</span><i>/</i><span>R</span></div>
         <div class="side-caption"><span class="blue-text">REM — 01</span><span class="pink-text">RAM — 02</span></div>
       </div>
-      <div class="hero-bottom"><span>REM RAM FANMADE</span><span>INDEPENDENT FAN PROJECT</span><span>01 / 08</span></div>
+      <div class="hero-bottom"><span>REM & RAM FANMADE</span><span>INDEPENDENT FAN WEBSITE</span><span>01 / 08</span></div>
     </section>
     <section class="intro-section" id="dualidad" aria-labelledby="duality-title">
       <div class="section-kicker">01 / THE CONCEPT</div>
       <div>
-        <h2 id="duality-title">Dos identidades.<br /><span>Un mismo archivo.</span></h2>
-        <p>Duality Archive nace como un proyecto fanmade para reunir información, material visual y conversaciones de la comunidad en una experiencia editorial coherente. La identidad Rem/Ram inspira el lenguaje visual; el contenido se construirá con fuentes y créditos verificables.</p>
+        <h2 id="duality-title">Dos identidades.<br /><span>Una misma historia.</span></h2>
+        <p>Este proyecto fanmade nace para celebrar a Rem y Ram y ofrecer un espacio donde conocer sus perfiles, recorrer sus historias, disfrutar de contenido visual y compartir el entusiasmo por Re:Zero. Es una web independiente creada por fans, sin afiliación oficial con la franquicia.</p>
       </div>
     </section>
-    <section class="archive-section" id="archivo" aria-labelledby="archive-title">
+    <section class="archive-section" id="secciones" aria-labelledby="sections-title">
       <div class="section-heading">
-        <div><div class="section-kicker">02 / EXPLORE</div><h2 id="archive-title">Explora el archivo</h2></div>
-        <span class="section-note">SECCIONES DEL PROYECTO</span>
+        <div><div class="section-kicker">02 / EXPLORE</div><h2 id="sections-title">Explora la web</h2></div>
+        <span class="section-note">SECCIONES FANMADE</span>
       </div>
-      <div class="archive-grid">{archiveItems.map((item) => <ArchiveCard {...item} />)}</div>
+      <div class="archive-grid">{sectionItems.map((item) => <ArchiveCard {...item} />)}</div>
     </section>
     <section class="portal-band" id="proyecto" aria-labelledby="portal-title">
       <div class="section-kicker">03 / COMMUNITY</div>
-      <div><h2 id="portal-title">El archivo también<br />lo construye la comunidad.</h2><p>Un espacio para compartir opiniones, descubrir aportaciones y participar respetando la autoría y las normas.</p></div>
-      <Button href="/comunidad" label="Conoce el proyecto" />
+      <div><h2 id="portal-title">Una web hecha<br />por fans, para fans.</h2><p>Un espacio para compartir opiniones, descubrir aportaciones y disfrutar de Rem y Ram con respeto por la comunidad y la autoría.</p></div>
+      <Button href="/comunidad" label="Conoce la comunidad" />
     </section>
   </main>
   <SiteFooter />
