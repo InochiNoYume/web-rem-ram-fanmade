@@ -17,14 +17,18 @@ Un único proyecto Astro + TypeScript desplegado como Cloudflare Worker. Las pá
 5. **Archivos:** R2 para medios; D1 conserva metadatos, claves, licencias, créditos y relaciones.
 6. **Auditoría:** acciones sensibles registradas en D1 con actor, acción, objetivo y fecha.
 
-## Cloudflare
+## Cloudflare Workers Static Assets
 
-- Workers: runtime de aplicación y API.
-- D1: datos relacionales y transacciones donde estén soportadas.
-- R2: avatares y contenido multimedia.
-- Secrets: secretos de sesión y proveedores externos; nunca en el repositorio.
+La plataforma de ejecución elegida es Cloudflare Workers con Workers Static Assets, no Pages. La configuración versionada está en `wrangler.jsonc`:
 
-No se crearán bases de datos, buckets, dominios ni despliegues desde esta fase. Los bindings se incorporarán cuando existan los recursos reales y el usuario autorice las operaciones externas correspondientes.
+- `main`: `./dist/_worker.js/index.js`, salida del adaptador Astro para renderizado bajo demanda.
+- `assets.directory`: `./dist`, archivos generados por Astro.
+- `assets.binding`: `ASSETS`.
+- Observabilidad habilitada en la configuración del Worker.
+
+D1 se utilizará para datos relacionales y R2 para avatares y contenido multimedia. Los secretos de sesión y proveedores externos se configurarán como secretos del Worker, nunca en el repositorio.
+
+No se crearán bases de datos, buckets, dominios ni despliegues desde esta fase. Los bindings se incorporarán cuando existan los recursos reales y el usuario autorice las operaciones externas correspondientes. El nombre del Worker es una identificación técnica inicial, no una prueba de que el recurso exista en la cuenta Cloudflare.
 
 ## Autenticación
 
