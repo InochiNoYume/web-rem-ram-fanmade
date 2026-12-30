@@ -6,13 +6,12 @@ import Button from "../components/Button.astro";
 import ArchiveCard from "../components/ArchiveCard.astro";
 
 const archiveItems = [
-  { number: "01", tag: "CHARACTER INDEX", title: "Personajes", description: "Perfiles, relaciones y referencias.", href: "/personajes", wide: true },
-  { number: "02", tag: "WORLD & TIMELINE", title: "Universo", description: "Arcos, adaptaciones y cronologías.", href: "/universo" },
-  { number: "03", tag: "VISUAL COLLECTION", title: "Galería", description: "Imágenes con autoría y procedencia.", href: "/galeria" },
-  { number: "04", tag: "MOVING IMAGE", title: "Multimedia", description: "Vídeos y material promocional.", href: "/multimedia" },
-  { number: "05", tag: "COMMUNITY SPACE", title: "Comunidad", description: "Publicaciones y aportaciones.", href: "/comunidad" },
-  { number: "06", tag: "REFERENCE DESK", title: "Guía", description: "Preguntas, glosario y referencias.", href: "/guia" },
-  { number: "07", tag: "ABOUT THE PROJECT", title: "Acerca", description: "Propósito, créditos y derechos.", href: "/acerca" },
+  { number: "01", tag: "CHARACTER INDEX", title: "Personajes", description: "Perfiles de Rem y Ram, relaciones y referencias.", href: "/personajes", wide: true },
+  { number: "02", tag: "WORLD & TIMELINE", title: "Cronología", description: "Arcos, antecedentes y adaptaciones.", href: "/cronologia" },
+  { number: "03", tag: "VISUAL COLLECTION", title: "Galería", description: "Colecciones con procedencia y créditos.", href: "/galeria" },
+  { number: "04", tag: "PROJECT UPDATES", title: "Noticias", description: "Novedades y cambios del archivo.", href: "/noticias" },
+  { number: "05", tag: "COMMUNITY SPACE", title: "Comunidad", description: "El futuro espacio de participación.", href: "/comunidad" },
+  { number: "06", tag: "REFERENCE DESK", title: "Preguntas frecuentes", description: "Proyecto, fuentes y derechos.", href: "/faq" },
 ];
 ---
 <BaseLayout title="Duality Archive" description="Un archivo fanmade dedicado a Rem, Ram y al universo de Re:Zero.">
@@ -26,7 +25,7 @@ const archiveItems = [
         <p class="hero-description">Un espacio independiente para explorar, descubrir y compartir el universo de Rem y Ram dentro de Re:Zero.</p>
         <div class="hero-actions">
           <Button href="#archivo" label="Explorar archivo" arrow="down" />
-          <Button href="/portal" label="Acceder al portal" variant="quiet" />
+          <Button href="/comunidad" label="Conocer la comunidad" variant="quiet" />
         </div>
       </div>
       <div class="hero-side" aria-label="Identidades visuales">
@@ -36,7 +35,6 @@ const archiveItems = [
       </div>
       <div class="hero-bottom"><span>REM RAM FANMADE</span><span>INDEPENDENT FAN PROJECT</span><span>01 / 08</span></div>
     </section>
-
     <section class="intro-section" id="dualidad" aria-labelledby="duality-title">
       <div class="section-kicker">01 / THE CONCEPT</div>
       <div>
@@ -44,21 +42,17 @@ const archiveItems = [
         <p>Duality Archive nace como un proyecto fanmade para reunir información, material visual y conversaciones de la comunidad en una experiencia editorial coherente. La identidad Rem/Ram inspira el lenguaje visual; el contenido se construirá con fuentes y créditos verificables.</p>
       </div>
     </section>
-
     <section class="archive-section" id="archivo" aria-labelledby="archive-title">
       <div class="section-heading">
         <div><div class="section-kicker">02 / EXPLORE</div><h2 id="archive-title">Explora el archivo</h2></div>
         <span class="section-note">SECCIONES DEL PROYECTO</span>
       </div>
-      <div class="archive-grid">
-        {archiveItems.map((item) => <ArchiveCard {...item} />)}
-      </div>
+      <div class="archive-grid">{archiveItems.map((item) => <ArchiveCard {...item} />)}</div>
     </section>
-
     <section class="portal-band" id="proyecto" aria-labelledby="portal-title">
       <div class="section-kicker">03 / COMMUNITY</div>
       <div><h2 id="portal-title">El archivo también<br />lo construye la comunidad.</h2><p>Un espacio para compartir opiniones, descubrir aportaciones y participar respetando la autoría y las normas.</p></div>
-      <Button href="/portal" label="Accede al portal" />
+      <Button href="/comunidad" label="Conoce el proyecto" />
     </section>
   </main>
   <SiteFooter />
