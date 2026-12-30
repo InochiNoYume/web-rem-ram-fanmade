@@ -1,0 +1,17 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "project", kicker: "01 / THE PROJECT", title: "Sobre Duality Archive", entries: [
+    { title: "¿Es un sitio oficial?", text: "No. Es un proyecto fanmade independiente y no está afiliado ni respaldado por los titulares de Re:Zero." },
+    { title: "¿Qué contiene?", text: "Fichas, cronología, galería, novedades y, en una fase posterior, un portal comunitario." },
+    { title: "¿El contenido puede tener spoilers?", text: "Sí, algunas secciones futuras tratarán acontecimientos de la historia. Se incorporarán avisos y niveles de spoiler." }
+  ]},
+  { id: "rights", kicker: "02 / RIGHTS & SOURCES", title: "Fuentes y derechos", entries: [
+    { title: "¿Quién posee Re:Zero?", text: "La obra, sus personajes y materiales oficiales pertenecen a sus respectivos autores, editoriales, estudios y titulares de derechos." },
+    { title: "¿Puedo enviar una imagen?", text: "Cuando se habiliten aportaciones, se solicitará confirmar autoría o permiso y proporcionar la fuente original." },
+    { title: "¿Cómo se corrige un dato?", text: "Se habilitará un canal de contacto editorial cuando esté definido. No se publicarán datos sin poder comprobarlos." }
+  ]},
+  { id: "status", kicker: "03 / STATUS", title: "Estado del proyecto", text: "El archivo público está en construcción. Algunas páginas son estructuras editoriales iniciales y no representan funciones dinámicas ya disponibles." }
+];
+---
+<EditorialPage title="Preguntas frecuentes" description="Preguntas frecuentes sobre Rem Ram FanMade — Duality Archive." eyebrow="REFERENCE DESK / FAQ" heading="Preguntas frecuentes" lead="Respuestas sobre el proyecto, el contenido, las fuentes y el estado de sus funciones." sections={sections} />
