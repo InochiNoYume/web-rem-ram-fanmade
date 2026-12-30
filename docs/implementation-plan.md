@@ -5,7 +5,7 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 | Fase | Alcance | Criterio de salida |
 |---|---|---|
 | 1. Arquitectura y preparación | Estructura, stack, documentación, compatibilidad y convenciones | Proyecto inicial reproducible y decisiones técnicas documentadas |
-| 2. Sistema visual | Tokens, tipografía, componentes, navegación y responsive | Sistema visual coherente y accesible |
+| 2. Sistema visual | Tokens, tipografía, componentes, navegación y responsive | Sistema visual compartido implementado, compilado y con validación documentada |
 | 3. Web pública | Ocho páginas editoriales | Rutas completas, navegación y contenido fundamentado |
 | 4. Multimedia | Vídeo ambiental, fallback, controles y optimización | Recursos autorizados y respeto por reduced-motion |
 | 5. D1 y migraciones | Esquema relacional, índices, claves y migraciones | Migraciones aplicables y verificadas |
@@ -29,9 +29,18 @@ Este plan conserva la planificación maestra de Rem Ram FanMade — Duality Arch
 - No crear recursos Cloudflare ni desplegar sin autorización.
 - Registrar archivos modificados, decisiones, pruebas y pendientes en cada entrega.
 
-## Estado inicial
+## Estado de trabajo
 
-- Repositorio confirmado: público, rama por defecto `main`.
-- El repositorio estaba vacío al iniciar el trabajo.
-- Fase 1 iniciada: README, configuración base, layout, página inicial de identidad visual y documentación de arquitectura.
+- **Fase 1 — Arquitectura y preparación:** implementación inicial en PR #1; CI y validación técnica deben confirmarse antes de cerrarla.
+- **Fase 2 — Sistema visual:** implementación compartida en PR #2; CI y comprobaciones manuales documentadas en `docs/phase-2-validation.md`.
 - D1, R2, autenticación, API y portal todavía no implementados.
+
+## Evidencias de Fase 2
+
+- `docs/design-system.md`: tokens, tipografía, contraste calculado, patrones, responsive y accesibilidad.
+- `docs/phase-2-validation.md`: registro de comprobaciones y criterios de cierre.
+- `src/styles/global.css`: tokens y patrones globales reutilizables.
+- `src/layouts/BaseLayout.astro`: tipografías y metadatos compartidos.
+- `src/components/`: header, footer, botones y tarjetas compartidas.
+- `src/pages/index.astro`: portada compuesta con componentes reutilizables.
+- `.github/workflows/visual-system.yml`: validación de Astro y build.

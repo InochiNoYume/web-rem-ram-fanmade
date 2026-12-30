@@ -1,0 +1,28 @@
+name: Visual system validation
+
+on:
+  push:
+    branches: [feat/duality-visual-system]
+  pull_request:
+    branches: [feat/cloudflare-workers-static-assets]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Astro checks and production build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22.12.0"
+      - name: Install dependencies
+        run: npm install
+      - name: Astro checks
+        run: npm run check
+      - name: Production build
+        run: npm run build

@@ -1,0 +1,12 @@
+---
+interface Props {
+  tone?: "info" | "warning" | "danger";
+  title?: string;
+}
+const { tone = "info", title } = Astro.props;
+const role = tone === "danger" ? "alert" : "status";
+---
+<aside class:list={["notice", { "notice-warning": tone === "warning", "notice-danger": tone === "danger" }]} role={role}>
+  {title && <strong class="notice-title">{title}</strong>}
+  <div class="notice-content"><slot /></div>
+</aside>

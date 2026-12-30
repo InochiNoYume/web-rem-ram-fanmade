@@ -1,0 +1,13 @@
+---
+interface Props {
+  href: string;
+  variant?: "primary" | "quiet";
+  label: string;
+  arrow?: "up" | "down" | "right" | "none";
+}
+const { href, variant = "primary", label, arrow = "right" } = Astro.props;
+const arrows = { up: "↗", down: "↘", right: "→", none: "" };
+---
+<a class={`button button-${variant}`} href={href}>
+  {label}{arrow !== "none" && <span aria-hidden="true">{arrows[arrow]}</span>}
+</a>

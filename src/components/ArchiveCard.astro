@@ -1,0 +1,20 @@
+---
+interface Props {
+  number: string;
+  tag: string;
+  title: string;
+  description: string;
+  href: string;
+  wide?: boolean;
+}
+const { number, tag, title, description, href, wide = false } = Astro.props;
+---
+<a class:list={["archive-item", { "archive-wide": wide }]} href={href}>
+  <span class="archive-number">{number}</span>
+  <div>
+    <span class="archive-tag">{tag}</span>
+    <h3>{title}</h3>
+    <p>{description}</p>
+  </div>
+  <span class="archive-arrow" aria-hidden="true">↗</span>
+</a>
