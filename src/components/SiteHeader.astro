@@ -1,12 +1,11 @@
 ---
-interface Props {
-  active?: "archive" | "duality" | "project";
-}
-const { active } = Astro.props;
 const navItems = [
-  { label: "Archivo", href: "/#archivo", key: "archive" },
-  { label: "Duality", href: "/#dualidad", key: "duality" },
-  { label: "Proyecto", href: "/#proyecto", key: "project" },
+  { label: "Personajes", href: "/personajes" },
+  { label: "Cronología", href: "/cronologia" },
+  { label: "Galería", href: "/galeria" },
+  { label: "Noticias", href: "/noticias" },
+  { label: "Comunidad", href: "/comunidad" },
+  { label: "FAQ", href: "/faq" },
 ];
 ---
 <header class="site-header">
@@ -15,9 +14,6 @@ const navItems = [
     <span>DUALITY <strong>ARCHIVE</strong></span>
   </a>
   <nav aria-label="Navegación principal">
-    {navItems.map((item) => (
-      <a href={item.href} aria-current={active === item.key ? "location" : undefined}>{item.label}</a>
-    ))}
-    <a class="nav-portal" href="/portal">Portal <span aria-hidden="true">↗</span></a>
+    {navItems.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
 </header>
