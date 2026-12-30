@@ -1,0 +1,12 @@
+---
+import EditorialPage from "../components/EditorialPage.astro";
+const sections = [
+  { id: "updates", kicker: "01 / LATEST UPDATES", title: "Novedades del archivo", text: "Aquí aparecerán actualizaciones del proyecto, nuevas fichas, correcciones editoriales y publicaciones relevantes para la comunidad.", note: "Aún no hay publicaciones disponibles. Las noticias se habilitarán cuando exista el flujo editorial y de administración; no se mostrarán entradas ficticias ni fechas inventadas." },
+  { id: "standards", kicker: "02 / EDITORIAL STANDARD", title: "Qué publicaremos", entries: [
+    { title: "Actualizaciones", text: "Cambios relevantes en secciones, diseño y funcionalidades." },
+    { title: "Archivo", text: "Nuevas referencias y materiales correctamente atribuidos." },
+    { title: "Comunidad", text: "Anuncios y actividades cuando el portal esté operativo." }
+  ]}
+];
+---
+<EditorialPage title="Noticias" description="Novedades y actualizaciones de Rem Ram FanMade." eyebrow="NEWS / CHANGELOG" heading="Noticias" lead="Actualizaciones del proyecto y novedades del archivo, con información clara y fechada." sections={sections} />
