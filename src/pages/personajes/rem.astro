@@ -1,0 +1,13 @@
+---
+import EditorialPage from "../../../components/EditorialPage.astro";
+const sections = [
+  { id: "overview", kicker: "01 / PROFILE", title: "Perfil general", text: "Rem es una de las gemelas oni que trabajan en la mansión de Roswaal. Se distingue visualmente por su cabello azul y ocupa un lugar importante en el recorrido de Subaru y en los acontecimientos de la historia. Su caracterización combina dedicación, disciplina y una vida interior que la narración va revelando progresivamente." },
+  { id: "relationships", kicker: "02 / CONNECTIONS", title: "Vínculos importantes", entries: [
+    { title: "Ram", text: "Su hermana gemela y una relación central en su identidad y pasado." },
+    { title: "Subaru Natsuki", text: "Un vínculo decisivo para varios momentos de su desarrollo narrativo." },
+    { title: "La mansión de Roswaal", text: "El entorno de trabajo y convivencia que comparte con Ram y otros personajes." }
+  ]},
+  { id: "archive", kicker: "03 / ARCHIVE NOTES", title: "Notas de archivo", text: "La ficha se ampliará con referencias por arco, apariciones y material visual acreditado. Las interpretaciones se distinguirán de los datos confirmados en la obra.", note: "Aviso: otras secciones de la historia pueden revelar acontecimientos importantes. La cronología y el análisis detallado se incorporarán con señalización de spoilers." }
+];
+---
+<EditorialPage title="Rem" description="Ficha fanmade de Rem, personaje de Re:Zero." eyebrow="CHARACTER FILE / REM" heading="Rem" lead="Una ficha editorial dedicada a su identidad, relaciones y recorrido dentro de Re:Zero." notice="Ficha introductoria. Se evitarán detalles argumentales sensibles a spoilers hasta disponer de una clasificación por arco." sections={sections} />
