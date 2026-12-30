@@ -1,13 +1,15 @@
 ---
 import EditorialPage from "../components/EditorialPage.astro";
 const sections = [
-  { id: "scope", kicker: "01 / SCOPE", title: "Una cronología responsable", text: "La historia de Re:Zero se desarrolla en distintos arcos y formatos. Para evitar mezclar continuidades, esta cronología distinguirá acontecimientos de las novelas, adaptaciones animadas y material complementario cuando se incorporen referencias verificables." },
+  { id: "scope", kicker: "01 / SCOPE", title: "Una cronología responsable", text: "Re:Zero cuenta con novelas y adaptaciones que no siempre presentan la información en el mismo orden ni con el mismo nivel de detalle. Esta cronología distinguirá la continuidad de las novelas de la adaptación animada y del material complementario. No se asignarán fechas internas si la obra no las establece." },
   { id: "stages", kicker: "02 / STRUCTURE", title: "Cómo se organizará", entries: [
-    { label: "ANTES DE LA HISTORIA PRINCIPAL", title: "Antecedentes", text: "Contexto de personajes y sucesos previos relevantes, con avisos de spoilers." },
-    { label: "RECORRIDO NARRATIVO", title: "Arcos", text: "Acontecimientos ordenados por arco, sin asumir fechas que la obra no establezca." },
-    { label: "OTROS FORMATOS", title: "Adaptaciones", text: "Notas para diferenciar novelas, anime y publicaciones complementarias." }
+    { label: "CONTEXTO", title: "Antecedentes", text: "Información previa necesaria para comprender el escenario y a sus personajes. Las revelaciones se marcarán con su nivel de spoiler." },
+    { label: "RECORRIDO NARRATIVO", title: "Arcos", text: "Acontecimientos ordenados por arco y por continuidad, con referencias al volumen, capítulo o episodio cuando puedan verificarse." },
+    { label: "ADAPTACIONES", title: "Comparación de formatos", text: "Notas para identificar diferencias entre novelas, anime y publicaciones complementarias, sin presentar una adaptación como sustituto de la fuente original." }
   ]},
-  { id: "editorial-policy", kicker: "03 / EDITORIAL POLICY", title: "Criterio de publicación", text: "No se asignarán fechas exactas ni se presentarán teorías como canon. Cada entrada futura indicará su fuente y nivel de spoiler.", note: "La cronología detallada está pendiente de documentación y revisión editorial." }
+  { id: "sources", kicker: "03 / SOURCES", title: "Fuentes y verificación", text: "Cada entrada futura deberá enlazar una referencia identificable. Se priorizarán materiales oficiales de la obra y se indicará cuándo una observación corresponde a una interpretación editorial.", entries: [
+    { label: "FUENTE OFICIAL", title: "Sitio del anime", text: "Punto de referencia para personajes y materiales publicados por la adaptación animada.", href: "https://re-zero-anime.jp/tv/" }
+  ], note: "La cronología detallada aún no está publicada: primero requiere documentación por arco, revisión de continuidad y señalización de spoilers." }
 ];
 ---
-<EditorialPage title="Cronología" description="Estructura de la cronología fanmade de Re:Zero." eyebrow="WORLD & TIMELINE" heading="Cronología" lead="Un mapa narrativo para situar acontecimientos, arcos y adaptaciones sin confundir sus continuidades." sections={sections} />
+<EditorialPage title="Cronología" description="Criterios y estructura de la cronología fanmade de Re:Zero." eyebrow="WORLD & TIMELINE" heading="Cronología" lead="Un mapa narrativo para situar acontecimientos, arcos y adaptaciones sin confundir sus continuidades." sections={sections} />
