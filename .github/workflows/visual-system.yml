@@ -2,9 +2,9 @@ name: Visual system validation
 
 on:
   push:
-    branches: [feat/duality-visual-system]
+    branches: [feat/duality-visual-system, feat/public-archive-pages]
   pull_request:
-    branches: [feat/cloudflare-workers-static-assets]
+    branches: [feat/cloudflare-workers-static-assets, feat/duality-visual-system]
 
 permissions:
   contents: read
