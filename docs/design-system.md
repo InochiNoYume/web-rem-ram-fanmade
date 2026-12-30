@@ -1,15 +1,16 @@
-# Sistema visual — Duality Archive
+# Sistema visual — Rem & Ram FanMade
 
-**Versión:** 1.1 · **Estado:** implementación de Fase 2 en revisión técnica.
+**Versión:** 1.2 · **Estado:** implementación de Fase 2 en revisión técnica.
 
 ## 1. Dirección de arte
 
-Duality Archive combina una interfaz editorial oscura con una identidad cromática dividida: azul frío para Rem y rosa suave para Ram. La experiencia prioriza lectura, jerarquía, espacios amplios y superficies discretas. Se evitan tarjetas SaaS genéricas, neón dominante y fondos morados.
+Rem & Ram FanMade combina una interfaz editorial oscura con una identidad cromática dividida: azul frío para Rem y rosa suave para Ram. La experiencia prioriza lectura, jerarquía, espacios amplios y superficies discretas. Se evitan tarjetas SaaS genéricas, neón dominante y fondos morados.
 
-La dirección visual también toma como referencia el lenguaje de diseño del portafolio INOCHI del propietario: **Industrial Editorial + Digital Fantasy**. Esto significa una composición más expresiva y cuidada, con jerarquía tipográfica marcada, detalles gráficos de inspiración anime, gradientes controlados, superficies redondeadas y secciones con personalidad visual. No se copiará literalmente el portafolio ni se trasladarán sus contenidos; se adaptará su calidad visual al universo Rem/Ram y al propósito de archivo editorial.
+La dirección visual también toma como referencia el lenguaje de diseño del portafolio INOCHI: **Industrial Editorial + Digital Fantasy**. Esto significa una composición expresiva y cuidada, con jerarquía tipográfica marcada, detalles gráficos de inspiración anime, gradientes controlados, superficies redondeadas y secciones con personalidad visual. No se copiará literalmente el portafolio ni se trasladarán sus contenidos; se adaptará su calidad visual al universo Rem/Ram y al propósito de una web fanmade.
 
-La mezcla debe conservar el carácter propio de Duality Archive:
-- Estructura editorial y orden visual como base.
+La mezcla debe conservar el carácter propio del proyecto:
+- Web fanmade centrada en Rem y Ram, no una biblioteca ni un producto de gestión documental.
+- Secciones claras para personajes, historias, galería, noticias y comunidad.
 - Acentos azules y rosas para Rem y Ram.
 - Gradientes sutiles como recurso de profundidad, nunca como fondo dominante.
 - Imágenes y recursos anime solo cuando su procedencia y uso estén documentados.
@@ -17,7 +18,7 @@ La mezcla debe conservar el carácter propio de Duality Archive:
 - Composiciones con ritmo visual, sin superposición de texto ni sacrificio de legibilidad.
 - Experiencia responsive que conserve la intención visual en móvil y escritorio.
 
-La paleta identifica personajes y acentos, pero nunca debe ser el único medio para comunicar información, estados o acciones. El contenido editorial permanece en español; los rótulos técnicos breves pueden usar inglés como recurso de identidad.
+La paleta identifica personajes y acentos, pero nunca debe ser el único medio para comunicar información, estados o acciones. El contenido permanece en español; los rótulos técnicos breves pueden usar inglés como recurso de identidad.
 
 ## 2. Tokens de diseño
 
@@ -44,7 +45,7 @@ La paleta identifica personajes y acentos, pero nunca debe ser el único medio p
 ### Tipografía
 
 - **Geologica:** títulos, texto de interfaz y lectura general.
-- **IBM Plex Mono:** metadatos, índices, códigos y etiquetas editoriales.
+- **IBM Plex Mono:** metadatos, índices, códigos y etiquetas.
 - Se declaran familias de respaldo de sistema. La interfaz no debe depender de que Google Fonts esté disponible.
 - Los títulos usan escalas fluidas con `clamp()`; el cuerpo conserva una lectura cómoda y alturas de línea generosas.
 
@@ -78,7 +79,7 @@ Los pares de texto mostrados superan 4.5:1 en estos fondos. Los bordes, indicado
 - `SiteHeader.astro`: marca y navegación principal compartida. En móvil, la navegación se desplaza horizontalmente y mantiene los enlaces accesibles por teclado.
 - `SiteFooter.astro`: identidad, aviso de proyecto fanmade y año dinámico.
 - `Button.astro`: enlace con variantes `primary` y `quiet`; admite etiqueta y flecha decorativa. Solo debe usarse para navegación; acciones de formulario deben ser botones HTML reales.
-- `ArchiveCard.astro`: tarjeta editorial con número, categoría, título, descripción y destino.
+- `ArchiveCard.astro`: tarjeta de sección con número, categoría, título, descripción y destino.
 - `FormField.astro`: campo de entrada con etiqueta asociada, ayuda, requerido y error anunciado.
 - `Notice.astro`: aviso informativo, advertencia o error con semántica de estado apropiada.
 
@@ -92,7 +93,7 @@ Los pares de texto mostrados superan 4.5:1 en estos fondos. Los bordes, indicado
 - Avisos: `.notice`, `.notice-warning`, `.notice-danger`.
 - Contenedores: `.page-shell`, `.page-section`, `.page-heading`.
 
-Los componentes deben conservar semántica HTML nativa, nombres accesibles, foco visible y estados textuales. No añadir interacciones solo visuales ni convertir elementos informativos en controles falsos.
+Los nombres de algunas clases conservan la nomenclatura interna heredada del primer prototipo; no representan el concepto ni la identidad pública de la web. Los componentes deben conservar semántica HTML nativa, nombres accesibles, foco visible y estados textuales.
 
 ## 5. Responsive
 
@@ -124,17 +125,17 @@ Incluido:
 - Header, footer, botones, tarjetas, campos y avisos reutilizables.
 - Portada compuesta con componentes compartidos.
 - Responsive y estados de foco.
-- Documentación y workflow CI de validación.
+- Documentación y workflow de validación.
 
 Fuera de alcance:
-- Construcción de las páginas editoriales (Fase 3).
+- Construcción de las páginas públicas completas (Fase 3).
 - Portal funcional, autenticación, base de datos o panel de administración.
 - Recursos multimedia finales (Fase 4).
 - Auditoría completa de accesibilidad, rendimiento o seguridad (Fase 13).
 
 ## 8. Verificación
 
-- CI: `npm run check` y `npm run build` mediante `.github/workflows/visual-system.yml`.
+- La compilación y el despliegue se validan mediante Cloudflare Workers Builds/Worker; GitHub Actions no se considera fuente fiable de validación para este proyecto.
 - Revisiones manuales pendientes de navegador: teclado, lector de pantalla, zoom 200%, reflow, viewport 320/375/768/1024 px, interacción táctil y contraste sobre todos los estados.
 - La carga de Google Fonts sigue siendo externa; los fallbacks permiten lectura si el proveedor no responde. Evaluar autoalojamiento y privacidad antes de producción.
 - No se declara conformidad WCAG ni se reportan pruebas que no hayan sido ejecutadas.
